@@ -1,6 +1,6 @@
 .dashboard-container {
-  max-width: 500px;
-  margin: 80px auto;
+  max-width: 700px;
+  margin: 40px auto;
   padding: 2rem;
   background: #fff;
   border-radius: 8px;
@@ -11,7 +11,7 @@
   margin-bottom: 1.5rem;
 }
 .dashboard-container button {
-  margin-top: 2rem;
+  margin-top: 1rem;
   padding: 0.75rem 2rem;
   background: #1976d2;
   color: #fff;
@@ -20,4 +20,60 @@
   font-size: 1rem;
   cursor: pointer;
 }
-
+.serial-section {
+  margin-top: 2.5rem;
+  text-align: left;
+}
+.serial-section form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.serial-section label {
+  font-weight: 500;
+}
+.serial-section input {
+  width: 80px;
+  padding: 0.3rem 0.5rem;
+  margin-left: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.serial-section button {
+  padding: 0.5rem 1.5rem;
+  background: #388e3c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.serial-section button:disabled {
+  background: #bdbdbd;
+}
+.loading {
+  color: #1976d2;
+  margin: 1rem 0;
+}
+.error {
+  color: #c00;
+  margin: 1rem 0;
+}
+.serial-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.98rem;
+}
+.serial-table th, .serial-table td {
+  border: 1px solid #e0e0e0;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+.serial-table th {
+  background: #f5f6fa;
+}
+.serial-table tr:nth-child(even) {
+  background: #fafafa;
+}
