@@ -28,8 +28,10 @@ export class DashboardComponent implements OnInit {
   }
 
   searchDistributor = '';
-  searchStatus = '';
+  searchDistributorId: number | null = null;
+  searchStatus = 'ACTIVE'; // default to ACTIVE
   searchSerial = '';
+  statusOptions = ['ACTIVE', 'USED', 'DEACTIVATED'];
 
   get filteredSerialNumbers() {
     return this.usedSerialNumbers.filter(sn => {
@@ -71,10 +73,17 @@ export class DashboardComponent implements OnInit {
     });
   }
 
+  onSearch() {
+    this.page = 1;
+    this.loadUsedSerialNumbers();
+  }
+
   loadUsedSerialNumbers() {
     this.usedLoading = true;
     this.usedError = null;
-    this.serialService.getUsedSerialNumbers(this.distributorId, 'ACTIVE').subscribe({
+    // Use searchDistributorId if set, otherwise fallback to distributorId
+    const distributorId = this.searchDistributorId !== null ? this.searchDistributorId : this.distributorId;
+    this.serialService.getUsedSerialNumbers(distributorId, this.searchStatus).subscribe({
       next: (serials) => {
         this.usedSerialNumbers = serials;
         this.usedLoading = false;
