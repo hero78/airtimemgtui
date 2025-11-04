@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
+import { HeaderComponent } from './header.component';
 
 @NgModule({
   imports: [],
-  exports: [],
-  declarations: [],
+  exports: [HeaderComponent],
+  declarations: [HeaderComponent],
   providers: []
 })
 export class SharedModule {}
-

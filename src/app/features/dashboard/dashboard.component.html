@@ -1,13 +1,10 @@
+<app-header></app-header>
 <div class="dashboard-container">
-  <h2>Welcome, {{ user?.username }}</h2>
-  <p>Your roles: <span *ngFor="let role of user?.roles">{{ role.name }} </span></p>
-  <button (click)="logout()">Logout</button>
-
+  <h2>Used Serial Numbers</h2>
   <div class="serial-section">
-    <h3>Used Serial Numbers</h3>
     <div *ngIf="usedLoading" class="loading">Loading used serial numbers...</div>
     <div *ngIf="usedError" class="error">{{ usedError }}</div>
-    <div *ngIf="usedSerialNumbers.length">
+    <div *ngIf="pagedSerialNumbers.length">
       <table class="serial-table">
         <thead>
           <tr>
@@ -19,8 +16,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let sn of usedSerialNumbers; let i = index">
-            <td>{{ i + 1 }}</td>
+          <tr *ngFor="let sn of pagedSerialNumbers; let i = index">
+            <td>{{ (page - 1) * pageSize + i + 1 }}</td>
             <td>{{ sn.serialNumber }}</td>
             <td>{{ sn.status }}</td>
             <td>{{ sn.createdAt | date:'short' }}</td>
@@ -28,45 +25,14 @@
           </tr>
         </tbody>
       </table>
+      <div class="pagination">
+        <button (click)="page = 1" [disabled]="page === 1">First</button>
+        <button (click)="page = page - 1" [disabled]="page === 1">Prev</button>
+        <span>Page {{ page }} of {{ totalPages }}</span>
+        <button (click)="page = page + 1" [disabled]="page === totalPages">Next</button>
+        <button (click)="page = totalPages" [disabled]="page === totalPages">Last</button>
+      </div>
     </div>
-    <div *ngIf="!usedLoading && !usedSerialNumbers.length && !usedError" class="empty">No used serial numbers found.</div>
-  </div>
-
-  <div class="serial-section">
-    <h3>Generate Serial Numbers</h3>
-    <form (ngSubmit)="generateSerials()" #serialForm="ngForm">
-      <label>Distributor ID:
-        <input type="number" [(ngModel)]="distributorId" name="distributorId" required min="1" />
-      </label>
-      <label>Count:
-        <input type="number" [(ngModel)]="count" name="count" required min="1" max="1000" />
-      </label>
-      <button type="submit" [disabled]="loading">Generate</button>
-    </form>
-    <div *ngIf="loading" class="loading">Generating serial numbers...</div>
-    <div *ngIf="error" class="error">{{ error }}</div>
-    <div *ngIf="serialNumbers.length">
-      <h4>Generated Serial Numbers ({{serialNumbers.length}}):</h4>
-      <table class="serial-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Serial Number</th>
-            <th>Status</th>
-            <th>Created At</th>
-            <th>Distributor</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let sn of serialNumbers; let i = index">
-            <td>{{ i + 1 }}</td>
-            <td>{{ sn.serialNumber }}</td>
-            <td>{{ sn.status }}</td>
-            <td>{{ sn.createdAt | date:'short' }}</td>
-            <td>{{ sn.distributor.name }} ({{ sn.distributor.region }})</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <div *ngIf="!usedLoading && !pagedSerialNumbers.length && !usedError" class="empty">No used serial numbers found.</div>
   </div>
 </div>

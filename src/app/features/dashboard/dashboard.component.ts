@@ -20,6 +20,17 @@ export class DashboardComponent implements OnInit {
   usedLoading = false;
   usedError: string | null = null;
 
+  // Pagination state
+  page = 1;
+  pageSize = 25;
+  get totalPages() {
+    return Math.ceil(this.usedSerialNumbers.length / this.pageSize);
+  }
+  get pagedSerialNumbers() {
+    const start = (this.page - 1) * this.pageSize;
+    return this.usedSerialNumbers.slice(start, start + this.pageSize);
+  }
+
   constructor(private auth: AuthService, private serialService: SerialNumberService) {
     this.user = this.auth.user;
   }

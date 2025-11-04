@@ -5,7 +5,6 @@
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  text-align: center;
 }
 .dashboard-container h2 {
   margin-bottom: 1.5rem;
@@ -21,7 +20,7 @@
   cursor: pointer;
 }
 .serial-section {
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
   text-align: left;
 }
 .serial-section form {
@@ -81,4 +80,29 @@
   color: #888;
   margin: 1rem 0;
   text-align: center;
+}
+.pagination {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem 0 0 0;
+}
+.pagination button {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.3rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.pagination button:disabled {
+  background: #bdbdbd;
+  color: #fff;
+  cursor: not-allowed;
+}
+.pagination span {
+  font-weight: 500;
+  margin: 0 0.5rem;
 }
