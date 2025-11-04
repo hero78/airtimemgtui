@@ -77,3 +77,8 @@
 .serial-table tr:nth-child(even) {
   background: #fafafa;
 }
+.empty {
+  color: #888;
+  margin: 1rem 0;
+  text-align: center;
+}

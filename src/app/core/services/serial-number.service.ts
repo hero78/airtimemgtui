@@ -15,6 +15,16 @@ export interface SerialNumber {
   createdAt: string;
 }
 
+export interface UsedSerialNumber {
+  id: number;
+  serialNumber: string;
+  distributorId: number;
+  distributorName: string;
+  distributorRegion: string;
+  status: string;
+  createdAt: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class SerialNumberService {
   constructor(private http: HttpClient) {}
@@ -29,5 +39,13 @@ export class SerialNumberService {
     });
     return this.http.post<SerialNumber[]>(url, body, { headers, withCredentials: true });
   }
-}
 
+  getUsedSerialNumbers(distributorId: number, status: string = 'ACTIVE'): Observable<UsedSerialNumber[]> {
+    const url = `http://localhost:8080/api/serial-numbers?distributorId=${distributorId}&status=${status}`;
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Basic dXNlcjpwYXNzd29yZA=='
+    });
+    return this.http.get<UsedSerialNumber[]>(url, { headers, withCredentials: true });
+  }
+}

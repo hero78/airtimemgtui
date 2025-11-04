@@ -1,23 +1,31 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService, User } from '../../core/services/auth.service';
-import { SerialNumberService, SerialNumber } from '../../core/services/serial-number.service';
+import { SerialNumberService, SerialNumber, UsedSerialNumber } from '../../core/services/serial-number.service';
 
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
   user: User | null;
   serialNumbers: SerialNumber[] = [];
   loading = false;
   error: string | null = null;
 
-  distributorId = 3;
-  count = 60;
+  distributorId = 1;
+  count = 1000;
+
+  usedSerialNumbers: UsedSerialNumber[] = [];
+  usedLoading = false;
+  usedError: string | null = null;
 
   constructor(private auth: AuthService, private serialService: SerialNumberService) {
     this.user = this.auth.user;
+  }
+
+  ngOnInit() {
+    this.loadUsedSerialNumbers();
   }
 
   logout() {
@@ -35,6 +43,21 @@ export class DashboardComponent {
       error: (err) => {
         this.error = 'Failed to generate serial numbers.';
         this.loading = false;
+      }
+    });
+  }
+
+  loadUsedSerialNumbers() {
+    this.usedLoading = true;
+    this.usedError = null;
+    this.serialService.getUsedSerialNumbers(this.distributorId, 'ACTIVE').subscribe({
+      next: (serials) => {
+        this.usedSerialNumbers = serials;
+        this.usedLoading = false;
+      },
+      error: (err) => {
+        this.usedError = 'Failed to load used serial numbers.';
+        this.usedLoading = false;
       }
     });
   }

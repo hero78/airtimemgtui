@@ -4,6 +4,35 @@
   <button (click)="logout()">Logout</button>
 
   <div class="serial-section">
+    <h3>Used Serial Numbers</h3>
+    <div *ngIf="usedLoading" class="loading">Loading used serial numbers...</div>
+    <div *ngIf="usedError" class="error">{{ usedError }}</div>
+    <div *ngIf="usedSerialNumbers.length">
+      <table class="serial-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Serial Number</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Distributor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let sn of usedSerialNumbers; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ sn.serialNumber }}</td>
+            <td>{{ sn.status }}</td>
+            <td>{{ sn.createdAt | date:'short' }}</td>
+            <td>{{ sn.distributorName }} ({{ sn.distributorRegion }})</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="!usedLoading && !usedSerialNumbers.length && !usedError" class="empty">No used serial numbers found.</div>
+  </div>
+
+  <div class="serial-section">
     <h3>Generate Serial Numbers</h3>
     <form (ngSubmit)="generateSerials()" #serialForm="ngForm">
       <label>Distributor ID:
