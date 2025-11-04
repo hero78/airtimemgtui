@@ -1,12 +1,11 @@
 <header class="app-header">
   <div class="logo">AirTime UI</div>
   <nav class="nav-links">
-    <a routerLink="/dashboard/serial-numbers" routerLinkActive="active">Serial Numbers</a>
-    <a routerLink="/dashboard/generate-serial" routerLinkActive="active">Generate Serial</a>
+    <a [routerLink]="['/dashboard/serial-numbers']" routerLinkActive="active">Serial Numbers</a>
+    <a [routerLink]="['/dashboard/generate-serial']" routerLinkActive="active" id="generate-serial-link">Generate Serial</a>
   </nav>
   <div class="user-profile" *ngIf="user">
     <span class="username">{{ user.username }}</span>
     <button (click)="logout()">Logout</button>
   </div>
 </header>
-

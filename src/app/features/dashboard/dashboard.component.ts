@@ -26,9 +26,22 @@ export class DashboardComponent implements OnInit {
   get totalPages() {
     return Math.ceil(this.usedSerialNumbers.length / this.pageSize);
   }
+
+  searchDistributor = '';
+  searchStatus = '';
+  searchSerial = '';
+
+  get filteredSerialNumbers() {
+    return this.usedSerialNumbers.filter(sn => {
+      const distributorMatch = this.searchDistributor ? sn.distributorName.toLowerCase().includes(this.searchDistributor.toLowerCase()) : true;
+      const statusMatch = this.searchStatus ? sn.status.toLowerCase().includes(this.searchStatus.toLowerCase()) : true;
+      const serialMatch = this.searchSerial ? sn.serialNumber.toLowerCase().includes(this.searchSerial.toLowerCase()) : true;
+      return distributorMatch && statusMatch && serialMatch;
+    });
+  }
   get pagedSerialNumbers() {
     const start = (this.page - 1) * this.pageSize;
-    return this.usedSerialNumbers.slice(start, start + this.pageSize);
+    return this.filteredSerialNumbers.slice(start, start + this.pageSize);
   }
 
   constructor(private auth: AuthService, private serialService: SerialNumberService) {

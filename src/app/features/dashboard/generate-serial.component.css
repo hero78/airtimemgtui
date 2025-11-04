@@ -25,6 +25,14 @@
   border: 1px solid #ccc;
   border-radius: 4px;
 }
+.generate-serial-container select {
+  width: 120px;
+  padding: 0.3rem 0.5rem;
+  margin-left: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
 .generate-serial-container button {
   padding: 0.5rem 1.5rem;
   background: #388e3c;
@@ -62,4 +70,3 @@
 .serial-table tr:nth-child(even) {
   background: #fafafa;
 }
-

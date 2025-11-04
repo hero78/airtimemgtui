@@ -9,6 +9,7 @@ import { SerialNumberService, SerialNumber } from '../../core/services/serial-nu
 export class GenerateSerialComponent {
   distributorId = 1;
   count = 1000;
+  status = 'ACTIVE';
   serialNumbers: SerialNumber[] = [];
   loading = false;
   error: string | null = null;
@@ -18,7 +19,7 @@ export class GenerateSerialComponent {
   generateSerials() {
     this.loading = true;
     this.error = null;
-    this.serialService.generateSerialNumbers(this.distributorId, this.count).subscribe({
+    this.serialService.generateSerialNumbers(this.distributorId, this.count /*, this.status*/).subscribe({
       next: (serials) => {
         this.serialNumbers = serials;
         this.loading = false;
@@ -30,4 +31,3 @@ export class GenerateSerialComponent {
     });
   }
 }
-

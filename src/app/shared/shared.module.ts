@@ -1,8 +1,9 @@
 import { NgModule } from '@angular/core';
 import { HeaderComponent } from './header.component';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
-  imports: [],
+  imports: [RouterModule],
   exports: [HeaderComponent],
   declarations: [HeaderComponent],
   providers: []

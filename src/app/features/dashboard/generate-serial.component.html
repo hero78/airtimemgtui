@@ -8,6 +8,13 @@
     <label>Count:
       <input type="number" [(ngModel)]="count" name="count" required min="1" max="1000" />
     </label>
+    <label>Status:
+      <select [(ngModel)]="status" name="status" required>
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="USED">USED</option>
+        <option value="DEACTIVATED">DEACTIVATED</option>
+      </select>
+    </label>
     <button type="submit" [disabled]="loading">Generate</button>
   </form>
   <div *ngIf="loading" class="loading">Generating serial numbers...</div>
