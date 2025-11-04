@@ -1,0 +1,23 @@
+.dashboard-container {
+  max-width: 500px;
+  margin: 80px auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.dashboard-container h2 {
+  margin-bottom: 1.5rem;
+}
+.dashboard-container button {
+  margin-top: 2rem;
+  padding: 0.75rem 2rem;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
