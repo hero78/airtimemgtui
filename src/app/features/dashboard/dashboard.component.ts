@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService, User } from '../../core/services/auth.service';
 import { SerialNumberService, SerialNumber, UsedSerialNumber } from '../../core/services/serial-number.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-dashboard',
@@ -32,6 +33,9 @@ export class DashboardComponent implements OnInit {
   searchStatus = 'ACTIVE'; // default to ACTIVE
   searchSerial = '';
   statusOptions = ['ACTIVE', 'USED', 'DEACTIVATED'];
+
+  buyLoading: string | null = null;
+  buyError: string | null = null;
 
   get filteredSerialNumbers() {
     return this.usedSerialNumbers.filter(sn => {
@@ -91,6 +95,21 @@ export class DashboardComponent implements OnInit {
       error: (err) => {
         this.usedError = 'Failed to load used serial numbers.';
         this.usedLoading = false;
+      }
+    });
+  }
+
+  buySerialNumber(sn: UsedSerialNumber) {
+    this.buyLoading = sn.serialNumber;
+    this.buyError = null;
+    this.serialService.useSerialNumber(sn.distributorId, sn.serialNumber).subscribe({
+      next: () => {
+        this.buyLoading = null;
+        this.loadUsedSerialNumbers();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.buyError = 'Failed to buy serial number.';
+        this.buyLoading = null;
       }
     });
   }

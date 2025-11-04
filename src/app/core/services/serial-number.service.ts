@@ -48,4 +48,14 @@ export class SerialNumberService {
     });
     return this.http.get<UsedSerialNumber[]>(url, { headers, withCredentials: true });
   }
+
+  useSerialNumber(distributorId: number, serialNumber: string) {
+    const url = 'http://localhost:8080/api/serial-numbers/use';
+    const body = { distributorId, serialNumber };
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Basic dXNlcjpwYXNzd29yZA=='
+    });
+    return this.http.post(url, body, { headers, withCredentials: true });
+  }
 }

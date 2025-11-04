@@ -22,6 +22,7 @@
             <th>Status</th>
             <th>Created At</th>
             <th>Distributor</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -31,6 +32,21 @@
             <td>{{ sn.status }}</td>
             <td>{{ sn.createdAt | date:'short' }}</td>
             <td>{{ sn.distributorName }} ({{ sn.distributorRegion }})</td>
+            <td>
+              <ng-container *ngIf="sn.status !== 'USED'; else usedStatus">
+                <button
+                  (click)="buySerialNumber(sn)"
+                  [disabled]="buyLoading === sn.serialNumber"
+                  class="buy-btn">
+                  <span *ngIf="buyLoading === sn.serialNumber">Buying...</span>
+                  <span *ngIf="buyLoading !== sn.serialNumber">BUY</span>
+                </button>
+                <span *ngIf="buyError && buyLoading === sn.serialNumber" class="error">{{ buyError }}</span>
+              </ng-container>
+              <ng-template #usedStatus>
+                <span class="used-label">Already Used</span>
+              </ng-template>
+            </td>
           </tr>
         </tbody>
       </table>
